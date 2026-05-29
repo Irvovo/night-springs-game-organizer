@@ -1,4 +1,4 @@
-# 🎮 Night Springs — Game Organizer
+# Night Springs — Game Organizer
 
 Aplicação web em Python/Flask para organizar sua coleção de jogos, inspirada no universo de **Alan Wake 2**.
 
@@ -23,10 +23,10 @@ Crie uma conta na tela de cadastro e comece a usar.
 
 ## Funcionalidades
 
-- 🛒 Lista de desejos, fila de jogos, em andamento e zerados
-- ⭐ Sistema de notas (1–5 estrelas) e anotações pessoais
-- 📡 Importação de jogos via RAWG API (internet)
-- 📦 Exportação completa dos dados em JSON compactado em ZIP
+- Lista de desejos, fila de jogos, em andamento e zerados
+- Sistema de notas (1–5 estrelas) e anotações pessoais
+- Importação de jogos via RAWG API (internet)
+- Exportação completa dos dados em JSON compactado em ZIP
 
 ## Stack
 
