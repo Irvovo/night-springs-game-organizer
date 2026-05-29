@@ -35,4 +35,4 @@ Crie uma conta na tela de cadastro e comece a usar.
 
 ## Desenvolvedor
 
-Irving Lucas Marinho — Tópicos Especiais · Python & SGBD · 2025
+Irving Lucas Marinho — Tópicos Especiais · Python & SGBD · 2026
