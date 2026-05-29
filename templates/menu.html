@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Menu Principal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title">Bem-vindo, <span class="accent">{{ username | upper }}</span></div>
+  <div class="page-subtitle">// Sua coleção de jogos — Night Springs</div>
+</div>
+
+<!-- Stats -->
+<div class="stats-row">
+  <a href="{{ url_for('wishlist') }}" class="stat-card">
+    <div class="stat-number" style="color:#7289da;">{{ stats.wishlist }}</div>
+    <div class="stat-label">Lista de Desejos</div>
+  </a>
+  <a href="{{ url_for('upcoming') }}" class="stat-card">
+    <div class="stat-number" style="color:var(--amber-light);">{{ stats.upcoming }}</div>
+    <div class="stat-label">Próximos</div>
+  </a>
+  <a href="{{ url_for('in_progress') }}" class="stat-card">
+    <div class="stat-number" style="color:#27ae60;">{{ stats.in_progress }}</div>
+    <div class="stat-label">Em Andamento</div>
+  </a>
+  <a href="{{ url_for('completed') }}" class="stat-card">
+    <div class="stat-number">{{ stats.completed }}</div>
+    <div class="stat-label">Zerados</div>
+  </a>
+</div>
+
+<!-- Quick nav -->
+<div class="section-header">
+  <span class="section-title">// Navegação Rápida</span>
+  <a href="{{ url_for('add_game') }}" class="btn btn-primary btn-sm">+ Novo Jogo</a>
+</div>
+
+<div class="grid-2" style="gap:1rem; margin-bottom:2rem;">
+
+  <a href="{{ url_for('wishlist') }}" class="card p-3" style="text-decoration:none;color:inherit;">
+    <div style="font-size:1.5rem; margin-bottom:0.5rem;">🛒</div>
+    <div style="font-family:var(--font-body);font-weight:600;letter-spacing:1px;">Lista de Desejos</div>
+    <div class="text-mono" style="font-size:0.7rem;color:var(--text-muted);margin-top:0.3rem;">
+      Jogos que você quer comprar
+    </div>
+  </a>
+
+  <a href="{{ url_for('upcoming') }}" class="card p-3" style="text-decoration:none;color:inherit;">
+    <div style="font-size:1.5rem; margin-bottom:0.5rem;">⏳</div>
+    <div style="font-family:var(--font-body);font-weight:600;letter-spacing:1px;">Próximos para Jogar</div>
+    <div class="text-mono" style="font-size:0.7rem;color:var(--text-muted);margin-top:0.3rem;">
+      Fila de jogos esperando
+    </div>
+  </a>
+
+  <a href="{{ url_for('in_progress') }}" class="card p-3" style="text-decoration:none;color:inherit;">
+    <div style="font-size:1.5rem; margin-bottom:0.5rem;">🎮</div>
+    <div style="font-family:var(--font-body);font-weight:600;letter-spacing:1px;">Em Andamento</div>
+    <div class="text-mono" style="font-size:0.7rem;color:var(--text-muted);margin-top:0.3rem;">
+      Jogos que você está jogando agora
+    </div>
+  </a>
+
+  <a href="{{ url_for('completed') }}" class="card p-3" style="text-decoration:none;color:inherit;">
+    <div style="font-size:1.5rem; margin-bottom:0.5rem;">✅</div>
+    <div style="font-family:var(--font-body);font-weight:600;letter-spacing:1px;">Zerados</div>
+    <div class="text-mono" style="font-size:0.7rem;color:var(--text-muted);margin-top:0.3rem;">
+      Conquistas desbloqueadas
+    </div>
+  </a>
+
+</div>
+
+<div class="grid-2" style="gap:1rem;">
+  <a href="{{ url_for('import_games') }}" class="card p-3" style="text-decoration:none;color:inherit;">
+    <div style="font-size:1.5rem; margin-bottom:0.5rem;">📡</div>
+    <div style="font-family:var(--font-body);font-weight:600;letter-spacing:1px;">Importar Jogos</div>
+    <div class="text-mono" style="font-size:0.7rem;color:var(--text-muted);margin-top:0.3rem;">
+      Buscar catálogo online via API
+    </div>
+  </a>
+
+  <a href="{{ url_for('export_data') }}" class="card p-3" style="text-decoration:none;color:inherit;">
+    <div style="font-size:1.5rem; margin-bottom:0.5rem;">📦</div>
+    <div style="font-family:var(--font-body);font-weight:600;letter-spacing:1px;">Exportar Dados</div>
+    <div class="text-mono" style="font-size:0.7rem;color:var(--text-muted);margin-top:0.3rem;">
+      Backup completo JSON + ZIP
+    </div>
+  </a>
+</div>
+{% endblock %}

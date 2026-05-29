@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="auth-container scan-effect">
+  <div class="auth-logo">
+    <h1 class="flicker">NIGHT SPRINGS</h1>
+    <p>Game Organizer — Darkness awaits</p>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="auth-box">
+    <h2>◆ Acesso ao Sistema</h2>
+    <form method="POST" action="{{ url_for('login') }}">
+      <div class="form-group">
+        <label class="form-label" for="username">Usuário</label>
+        <input class="form-control" type="text" id="username" name="username"
+               placeholder="nome de usuário" required autofocus />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Senha</label>
+        <input class="form-control" type="password" id="password" name="password"
+               placeholder="••••••••" required />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">
+        Entrar →
+      </button>
+    </form>
+
+    <hr class="divider" style="margin: 1.5rem 0;" />
+    <p class="text-mono" style="font-size:0.72rem; color:var(--text-muted); text-align:center;">
+      Não tem conta?
+      <a href="{{ url_for('register') }}" style="color:var(--amber-light);">Cadastrar</a>
+    </p>
+  </div>
+
+  <p class="text-mono" style="font-size:0.62rem; color:var(--text-muted); text-align:center; margin-top:1.5rem; letter-spacing:2px;">
+    TÓPICOS ESPECIAIS — PYTHON &amp; SGBD — 2025
+  </p>
+</div>
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Sobre{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title"><span class="accent">◆</span> SOBRE O PROJETO</div>
+  <div class="page-subtitle">// Night Springs — Game Organizer</div>
+</div>
+
+<!-- Hero do projeto -->
+<div class="about-hero scan-effect" style="margin-bottom:2rem;">
+  <div class="about-game-title flicker">NIGHT SPRINGS</div>
+  <div class="about-tagline">Game Organizer — Inspired by Alan Wake 2</div>
+  <hr class="divider divider-red" style="max-width:200px; margin:1.5rem auto;" />
+  <p style="font-size:0.9rem; color:var(--text-secondary); max-width:600px; margin:0 auto; line-height:1.8;">
+    Aplicação web desenvolvida em Python (Flask) para gerenciar coleções de jogos.
+    Organize seus desejos, próximos jogos, títulos em andamento e conquistas zeradas —
+    tudo com o estilo sombrio e atmosférico inspirado no universo de <em>Alan Wake 2</em>.
+  </p>
+</div>
+
+<!-- Funcionalidades -->
+<div class="section-header mb-2">
+  <span class="section-title">// Funcionalidades</span>
+</div>
+<div class="grid-2" style="margin-bottom:2rem;">
+  <div class="card p-3">
+    <div style="color:var(--red-bright); font-size:1.2rem; margin-bottom:0.5rem;">🛒</div>
+    <div style="font-weight:600; margin-bottom:0.3rem;">Lista de Desejos</div>
+    <div style="font-size:0.82rem; color:var(--text-secondary);">Jogos que você planeja comprar no futuro.</div>
+  </div>
+  <div class="card p-3">
+    <div style="color:var(--red-bright); font-size:1.2rem; margin-bottom:0.5rem;">⏳</div>
+    <div style="font-weight:600; margin-bottom:0.3rem;">Próximos para Jogar</div>
+    <div style="font-size:0.82rem; color:var(--text-secondary);">Fila de espera — o que jogar depois.</div>
+  </div>
+  <div class="card p-3">
+    <div style="color:var(--red-bright); font-size:1.2rem; margin-bottom:0.5rem;">🎮</div>
+    <div style="font-weight:600; margin-bottom:0.3rem;">Em Andamento</div>
+    <div style="font-size:0.82rem; color:var(--text-secondary);">Jogos que você está jogando agora.</div>
+  </div>
+  <div class="card p-3">
+    <div style="color:var(--red-bright); font-size:1.2rem; margin-bottom:0.5rem;">✅</div>
+    <div style="font-weight:600; margin-bottom:0.3rem;">Zerados</div>
+    <div style="font-size:0.82rem; color:var(--text-secondary);">Conquistas finalizadas com nota e anotações.</div>
+  </div>
+  <div class="card p-3">
+    <div style="color:var(--red-bright); font-size:1.2rem; margin-bottom:0.5rem;">📡</div>
+    <div style="font-weight:600; margin-bottom:0.3rem;">Importação Online</div>
+    <div style="font-size:0.82rem; color:var(--text-secondary);">Busca jogos via RAWG API pública (Requests).</div>
+  </div>
+  <div class="card p-3">
+    <div style="color:var(--red-bright); font-size:1.2rem; margin-bottom:0.5rem;">📦</div>
+    <div style="font-weight:600; margin-bottom:0.3rem;">Exportação JSON+ZIP</div>
+    <div style="font-size:0.82rem; color:var(--text-secondary);">Backup completo da coleção compactado.</div>
+  </div>
+</div>
+
+<!-- Stack técnica -->
+<div class="section-header mb-2">
+  <span class="section-title">// Stack Técnica</span>
+</div>
+<div class="card p-3" style="margin-bottom:2rem;">
+  <table class="data-table">
+    <tbody>
+      <tr>
+        <td class="text-mono" style="font-size:0.72rem; color:var(--amber-light); width:160px;">Linguagem</td>
+        <td>Python 3.11+</td>
+      </tr>
+      <tr>
+        <td class="text-mono" style="font-size:0.72rem; color:var(--amber-light);">Framework Web</td>
+        <td>Flask</td>
+      </tr>
+      <tr>
+        <td class="text-mono" style="font-size:0.72rem; color:var(--amber-light);">Banco de Dados</td>
+        <td>SQLite (via módulo sqlite3)</td>
+      </tr>
+      <tr>
+        <td class="text-mono" style="font-size:0.72rem; color:var(--amber-light);">Importação Web</td>
+        <td>Requests + RAWG API</td>
+      </tr>
+      <tr>
+        <td class="text-mono" style="font-size:0.72rem; color:var(--amber-light);">Exportação</td>
+        <td>json + zipfile (stdlib Python)</td>
+      </tr>
+      <tr>
+        <td class="text-mono" style="font-size:0.72rem; color:var(--amber-light);">Design</td>
+        <td>HTML/CSS — Alan Wake 2 Dark Theme</td>
+      </tr>
+      <tr>
+        <td class="text-mono" style="font-size:0.72rem; color:var(--amber-light);">Autenticação</td>
+        <td>Sessões Flask + SHA-256</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Desenvolvedor -->
+<div class="section-header mb-2">
+  <span class="section-title">// Desenvolvedor</span>
+</div>
+<div class="grid-3" style="max-width:600px;">
+  <div class="dev-card" style="grid-column:1/-1;">
+    <div style="font-size:2rem; margin-bottom:0.5rem;">👾</div>
+    <h3>Irving Lucas Marinho</h3>
+    <div class="dev-id">Desenvolvedor</div>
+    <div class="text-mono" style="font-size:0.65rem; color:var(--text-muted); margin-top:0.5rem; letter-spacing:2px;">
+      TÓPICOS ESPECIAIS — PYTHON & SGBD
+    </div>
+  </div>
+</div>
+
+<div class="text-mono" style="font-size:0.62rem;color:var(--text-muted);text-align:center;margin-top:2rem;letter-spacing:3px;">
+  "THE DARK PLACE CONNECTS ALL STORIES" — ALAN WAKE 2, 2023
+</div>
+{% endblock %}

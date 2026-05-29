@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Exportar Dados{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title"><span class="accent">📦</span> EXPORTAR DADOS</div>
+  <div class="page-subtitle">// Backup completo da sua coleção</div>
+</div>
+
+<div style="max-width:600px;">
+  <div class="card p-3" style="padding:2rem; margin-bottom:1.5rem;">
+    <h2 class="section-title" style="margin-bottom:1.2rem;">// Exportar como JSON + ZIP</h2>
+    <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:1.5rem; line-height:1.7;">
+      Exporta todos os seus dados — jogos da coleção e jogos importados — em formato
+      <strong class="text-red">JSON</strong>, compactado em um arquivo
+      <strong class="text-amber">ZIP</strong>. Use como backup ou para transferir para outro dispositivo.
+    </p>
+
+    <div class="card" style="padding:1rem; margin-bottom:1.5rem; border-color:var(--border-glow);">
+      <div class="text-mono" style="font-size:0.7rem; color:var(--text-muted); margin-bottom:0.5rem;">
+        CONTEÚDO DO ARQUIVO
+      </div>
+      <div style="font-size:0.85rem; color:var(--text-secondary); line-height:2;">
+        📄 <code style="color:var(--amber-light);">games.json</code> — {{ game_count }} jogos na coleção<br/>
+        📄 <code style="color:var(--amber-light);">imported_games.json</code> — {{ imported_count }} jogos importados<br/>
+        📄 <code style="color:var(--amber-light);">user.json</code> — informações do usuário
+      </div>
+    </div>
+
+    <a href="{{ url_for('download_export') }}" class="btn btn-primary">
+      ⬇ Baixar ZIP
+    </a>
+  </div>
+
+  <div class="card p-3" style="padding:2rem;">
+    <h2 class="section-title" style="margin-bottom:1.2rem;">// Visualizar Dados (JSON)</h2>
+    <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:1.2rem;">
+      Pré-visualização dos dados que serão exportados.
+    </p>
+    <pre style="background:var(--bg-void); border:1px solid var(--border);
+                padding:1rem; font-family:var(--font-mono); font-size:0.7rem;
+                color:var(--amber-light); overflow-x:auto; max-height:400px; overflow-y:auto;
+                line-height:1.6;">{{ preview_json }}</pre>
+  </div>
+</div>
+{% endblock %}

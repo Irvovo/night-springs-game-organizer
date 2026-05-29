@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}{{ game.title }}{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<div class="text-mono" style="font-size:0.68rem;color:var(--text-muted);letter-spacing:2px;margin-bottom:1.5rem;">
+  <a href="{{ url_for('dashboard') }}" style="color:var(--text-muted);text-decoration:none;">MENU</a>
+  → <a href="{{ url_for(status_route) }}" style="color:var(--text-muted);text-decoration:none;">
+      {{ status_labels[game.status] | upper }}
+    </a>
+  → {{ game.title | upper }}
+</div>
+
+<!-- Hero -->
+<div class="detail-hero">
+  {% if game.cover_url %}
+    <img class="detail-cover" src="{{ game.cover_url }}" alt="{{ game.title }}"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+    <div class="detail-cover-placeholder" style="display:none;">🎮</div>
+  {% else %}
+    <div class="detail-cover-placeholder">🎮</div>
+  {% endif %}
+
+  <div class="detail-info">
+    <div style="margin-bottom:0.6rem;">
+      <span class="badge badge-{{ game.status }}">{{ status_labels[game.status] }}</span>
+    </div>
+    <div class="detail-title">{{ game.title }}</div>
+    <div class="detail-meta">
+      {% if game.platform %}{{ game.platform }}{% endif %}
+      {% if game.genre %} · {{ game.genre }}{% endif %}
+    </div>
+
+    {% if game.rating > 0 %}
+    <div class="stars" style="font-size:1.2rem; margin-bottom:0.8rem;">
+      {% for i in range(1, 6) %}
+        {% if i <= game.rating %}
+          <span class="star-filled">★</span>
+        {% else %}
+          <span class="star-empty">★</span>
+        {% endif %}
+      {% endfor %}
+      <span class="text-mono" style="font-size:0.7rem;color:var(--text-muted);margin-left:0.5rem;">
+        {{ game.rating }}/5
+      </span>
+    </div>
+    {% endif %}
+
+    {% if game.description %}
+    <div class="detail-desc">{{ game.description }}</div>
+    {% endif %}
+
+    <div class="detail-actions">
+      <a href="{{ url_for('edit_game', game_id=game.id) }}" class="btn btn-secondary btn-sm">✎ Editar</a>
+
+      <!-- Mover status rápido -->
+      {% if game.status != 'in_progress' %}
+      <form method="POST" action="{{ url_for('quick_status', game_id=game.id) }}" style="display:inline;">
+        <input type="hidden" name="status" value="in_progress" />
+        <button class="btn btn-amber btn-sm" type="submit">▶ Jogar Agora</button>
+      </form>
+      {% endif %}
+
+      {% if game.status == 'in_progress' %}
+      <form method="POST" action="{{ url_for('quick_status', game_id=game.id) }}" style="display:inline;">
+        <input type="hidden" name="status" value="completed" />
+        <button class="btn btn-amber btn-sm" type="submit">✅ Marcar como Zerado</button>
+      </form>
+      {% endif %}
+
+      <form method="POST" action="{{ url_for('delete_game', game_id=game.id) }}"
+            onsubmit="return confirm('Excluir {{ game.title }}?')" style="display:inline;">
+        <button class="btn btn-danger btn-sm" type="submit">🗑 Excluir</button>
+      </form>
+    </div>
+
+    <div class="text-mono mt-3" style="font-size:0.62rem;color:var(--text-muted);">
+      Adicionado em {{ game.created_at[:10] }} · Atualizado {{ game.updated_at[:10] }}
+    </div>
+  </div>
+</div>
+
+<!-- Notas -->
+{% if game.notes %}
+<div class="section-header mt-2">
+  <span class="section-title">// Anotações Pessoais</span>
+  <a href="{{ url_for('edit_game', game_id=game.id) }}" class="btn btn-secondary btn-sm">Editar</a>
+</div>
+<div class="notes-box">{{ game.notes }}</div>
+{% else %}
+<div class="section-header mt-2">
+  <span class="section-title">// Sem anotações</span>
+  <a href="{{ url_for('edit_game', game_id=game.id) }}" class="btn btn-secondary btn-sm">+ Adicionar Nota</a>
+</div>
+{% endif %}
+{% endblock %}

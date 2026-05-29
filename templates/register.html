@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Cadastro{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+  <div class="auth-logo">
+    <h1 class="flicker">NIGHT SPRINGS</h1>
+    <p>Criar nova conta</p>
+  </div>
+
+  <div class="auth-box">
+    <h2>◆ Novo Usuário</h2>
+    <form method="POST" action="{{ url_for('register') }}">
+      <div class="form-group">
+        <label class="form-label" for="username">Usuário</label>
+        <input class="form-control" type="text" id="username" name="username"
+               placeholder="escolha um nome de usuário" required autofocus />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Senha</label>
+        <input class="form-control" type="password" id="password" name="password"
+               placeholder="••••••••" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="confirm">Confirmar Senha</label>
+        <input class="form-control" type="password" id="confirm" name="confirm"
+               placeholder="••••••••" required />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">
+        Cadastrar →
+      </button>
+    </form>
+
+    <hr class="divider" style="margin: 1.5rem 0;" />
+    <p class="text-mono" style="font-size:0.72rem; color:var(--text-muted); text-align:center;">
+      Já tem conta?
+      <a href="{{ url_for('login') }}" style="color:var(--amber-light);">Fazer login</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

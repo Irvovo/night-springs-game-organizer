@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}NIGHT SPRINGS{% endblock %} — Game Organizer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+{% if session.get('user_id') %}
+<nav class="navbar">
+  <a href="{{ url_for('dashboard') }}" class="navbar-brand">
+    <div class="brand-icon">◆</div>
+    NIGHT SPRINGS
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="{{ url_for('dashboard') }}" {% if request.endpoint == 'dashboard' %}class="active"{% endif %}>Menu</a></li>
+    <li><a href="{{ url_for('wishlist') }}" {% if request.endpoint == 'wishlist' %}class="active"{% endif %}>Desejos</a></li>
+    <li><a href="{{ url_for('upcoming') }}" {% if request.endpoint == 'upcoming' %}class="active"{% endif %}>Próximos</a></li>
+    <li><a href="{{ url_for('in_progress') }}" {% if request.endpoint == 'in_progress' %}class="active"{% endif %}>Em Andamento</a></li>
+    <li><a href="{{ url_for('completed') }}" {% if request.endpoint == 'completed' %}class="active"{% endif %}>Zerados</a></li>
+    <li><a href="{{ url_for('import_games') }}" {% if request.endpoint == 'import_games' %}class="active"{% endif %}>Importar</a></li>
+    <li><a href="{{ url_for('export_data') }}" {% if request.endpoint == 'export_data' %}class="active"{% endif %}>Exportar</a></li>
+    <li><a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}class="active"{% endif %}>Sobre</a></li>
+  </ul>
+
+  <div class="nav-user">
+    <span>{{ session.get('username', '') | upper }}</span>
+    <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-sm">Sair</a>
+  </div>
+</nav>
+{% endif %}
+
+<main class="{% if not session.get('user_id') %}auth-page{% else %}main-wrapper{% endif %}">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

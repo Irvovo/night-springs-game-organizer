@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Importar Jogos{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-title"><span class="accent">📡</span> IMPORTAR JOGOS</div>
+  <div class="page-subtitle">// Buscar catálogo online via RAWG API</div>
+</div>
+
+<!-- Formulário de busca -->
+<div class="card p-3" style="max-width:600px; padding:2rem; margin-bottom:2rem;">
+  <h2 class="section-title" style="margin-bottom:1.2rem;">// Buscar na API Pública</h2>
+  <form method="POST" action="{{ url_for('import_games') }}">
+    <div class="form-group">
+      <label class="form-label" for="query">Termo de Busca</label>
+      <input class="form-control" type="text" id="query" name="query"
+             placeholder="Ex: Resident Evil, Cyberpunk..." value="{{ last_query or '' }}" />
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="count">Quantidade de Resultados</label>
+      <select class="form-control" id="count" name="count">
+        <option value="5">5 jogos</option>
+        <option value="10" selected>10 jogos</option>
+        <option value="20">20 jogos</option>
+      </select>
+    </div>
+    <div class="flex gap-1">
+      <button type="submit" name="action" value="search" class="btn btn-primary">
+        🔍 Buscar
+      </button>
+      {% if search_results %}
+      <button type="submit" name="action" value="save" class="btn btn-amber">
+        💾 Salvar {{ search_results | length }} jogos no banco
+      </button>
+      {% endif %}
+    </div>
+  </form>
+</div>
+
+<!-- Resultados da busca -->
+{% if search_results %}
+<div class="section-header">
+  <span class="section-title">// Resultados da Busca ({{ search_results | length }} jogos)</span>
+</div>
+<div class="card" style="margin-bottom:2rem; overflow:hidden;">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Título</th>
+        <th>Gêneros</th>
+        <th>Plataformas</th>
+        <th>Lançamento</th>
+        <th>Nota RAWG</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for g in search_results %}
+      <tr>
+        <td style="color:var(--text-primary);font-weight:600;">{{ g.title }}</td>
+        <td class="text-muted" style="font-size:0.8rem;">{{ g.genre or '—' }}</td>
+        <td class="text-muted" style="font-size:0.8rem;">{{ g.platform or '—' }}</td>
+        <td class="text-mono" style="font-size:0.72rem;">{{ g.release_date or '—' }}</td>
+        <td>
+          {% if g.rating_external %}
+          <span style="color:var(--amber-light);font-family:var(--font-mono);font-size:0.8rem;">
+            ★ {{ "%.1f"|format(g.rating_external) }}
+          </span>
+          {% else %}—{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% elif search_error %}
+<div class="alert alert-danger">{{ search_error }}</div>
+{% endif %}
+
+<!-- Jogos importados salvos -->
+<div class="section-header mt-3">
+  <span class="section-title">// Importados Anteriormente ({{ imported | length }})</span>
+</div>
+
+{% if imported %}
+<div class="card" style="overflow:hidden;">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Título</th>
+        <th>Gênero</th>
+        <th>Plataforma</th>
+        <th>Nota</th>
+        <th>Importado em</th>
+        <th>Ação</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for g in imported %}
+      <tr>
+        <td style="color:var(--text-primary);">{{ g.title }}</td>
+        <td class="text-muted" style="font-size:0.8rem;">{{ g.genre or '—' }}</td>
+        <td class="text-muted" style="font-size:0.8rem;">{{ g.platform or '—' }}</td>
+        <td class="text-mono" style="font-size:0.75rem; color:var(--amber-light);">
+          {% if g.rating_external %}★ {{ "%.1f"|format(g.rating_external) }}{% else %}—{% endif %}
+        </td>
+        <td class="text-mono" style="font-size:0.65rem; color:var(--text-muted);">
+          {{ g.imported_at[:10] }}
+        </td>
+        <td>
+          <form method="POST" action="{{ url_for('delete_imported', game_id=g.id) }}"
+                onsubmit="return confirm('Remover {{ g.title }}?')" style="display:inline;">
+            <button class="btn btn-danger btn-sm btn-icon" type="submit">🗑</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card empty-state">
+  <div class="empty-icon">📡</div>
+  <p>Nenhum jogo importado ainda. Use a busca acima.</p>
+</div>
+{% endif %}
+{% endblock %}
